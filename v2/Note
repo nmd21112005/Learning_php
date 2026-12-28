@@ -1,0 +1,72 @@
+Day 6: Lớp Student & tính Đóng gói
+Vẽ khung lớp Student (models/Student.php):
+- Thuộc tính (private hết): $id, $name, $score
+- __construct($id, $name, $score): trim và chặn mã/tên rỗng, gọi lại updateScore($score) để kiểm tra điểm 0..10 tại đúng 1 chỗ
+- Phương thức: getId(), getName(), getScore(), updateScore($score), getRank()
+
+Case cần chặn:
+- Mã/tên rỗng, điểm ngoài 0..10 -> ném lỗi, không làm hỏng dữ liệu cũ
+- Không cho sửa trực tiếp $sv->score từ bên ngoài lớp
+
+
+Day 7: Kế thừa, Abstract Class & Đa hình
+Mở rộng thành 2 loại sinh viên với mức học phí riêng:
+- RegularStudent (Chính quy): 10.000.000 đ
+- HighQualityStudent (Chất lượng cao): 25.000.000 đ
+
+Thiết kế:
+- Đổi Student thành abstract class, thêm 2 hàm trừu tượng getType() và getTuitionFee()
+- 2 lớp con extends Student, tự khai báo hằng số TYPE, TUITION_FEE và trả về trong 2 hàm trên
+- Viết hàm factory (student_factory.php) để tạo đúng lớp con khi người dùng chọn 1 hoặc 2 (chọn sai báo lỗi ngay trước khi hỏi mã/tên/điểm)
+- Tính học phí và hiển thị gọi trực tiếp $student->getTuitionFee(), tuyệt đối không dùng if/switch theo loại SV
+
+Ví dụ kiểm tra:
+An (Chính quy, 8.5) + Bình (Chất lượng cao, 6.0) -> tổng học phí 35.000.000 đ
+
+
+Day 8: Interface, Repository, StudentManager & Exception riêng
+Tách tầng lưu trữ khỏi nghiệp vụ:
+- Interface StudentRepository: save(Student), findById(string): ?Student, findAll(): array
+- ArrayStudentRepository: triển khai lưu bằng mảng (key là mã viết thường để tra nhanh và không phân biệt hoa thường)
+- StudentManager: nhận StudentRepository qua constructor, xử lý add (chặn trùng mã), findById, updateScore, getAllSortedByScoreDesc, getStatistics
+- Nhóm Exception riêng kế thừa StudentException:
+  + DuplicateStudentIdException (trùng mã)
+  + InvalidScoreException (điểm ngoài 0..10)
+  + StudentNotFoundException (không tìm thấy mã)
+- Điểm chạy chính chuyển sang v2/run.php, bắt gọn catch (StudentException | InvalidArgumentException $e)
+
+
+Day 9: Lưu file JSON (JsonStudentRepository)
+Yêu cầu: Đổi sang lưu file v2/data/students.json chỉ bằng cách sửa 1 dòng khởi tạo $repository trong run.php, không đụng tới StudentManager hay handlers.
+
+Cấu trúc mỗi bản ghi JSON:
+{ "id": "SV01", "name": "An", "score": 8.5, "type": "Chính quy" }
+(Bắt buộc lưu trường "type" để lúc đọc lên dựng lại đúng RegularStudent / HighQualityStudent)
+
+Các tình huống ngoài luồng cần xử lý:
+- Thư mục data/ chưa có -> tự mkdir khi ghi lần đầu
+- File chưa tồn tại hoặc rỗng -> trả mảng rỗng []
+- File JSON bị sửa sai cú pháp hoặc sai loại SV -> bắt JsonException và ném StudentException, app không bị sập
+
+Kiểm tra: chạy lần 1 thêm SV + cập nhật điểm -> thoát (0) -> chạy lần 2 chọn xem danh sách và thống kê vẫn còn nguyên dữ liệu.
+
+
+Day 10: Dọn code & So sánh v1 với v2
+Checklist dọn code v2:
+- Bỏ lặp: tách assertValidStudentTypeChoice() dùng chung, tách getStudentsOrFail() trong StudentManager, tách normalizeId() ở 2 Repository, dùng hằng số TYPE/TUITION_FEE thay chuỗi cứng trong JsonStudentRepository
+- Rút gọn: đổi getRank() sang match (true), tách decodeRows() và ensureDirectoryExists() trong JsonStudentRepository, tách dispatchMenuChoice() ở run.php
+- Thống nhất đặt tên ($student, $index) và xóa các comment đánh dấu tạm theo ngày
+
+Chạy lại đủ 9 kịch bản trong plan_dat (cả Array và JSON):
+1-2. Thêm SV01 An (Chính quy, 8.5), SV02 Bình (Chất lượng cao, 6.0) -> OK
+3-5. Trùng mã SV01 / điểm 11 / tìm SV99 -> bắt đúng lỗi, tiếp tục chạy
+6. Cập nhật SV02 thành 7.2 -> Khá
+7-8. Danh sách giảm dần + Thống kê (TB 7.85, Giỏi 1, Khá 1, tổng học phí 35.000.000 đ) -> OK
+9. Thoát rồi chạy lại bản JSON -> dữ liệu còn nguyên
+
+Đối chiếu nhanh v1 vs v2:
+- Dữ liệu: v1 dùng mảng trần dễ bị sửa bậy; v2 đóng gói private, buộc đi qua updateScore()
+- Mở rộng loại SV: v1 muốn thêm phải rẽ nhánh if/switch nhiều chỗ; v2 kế thừa Student và gọi đa hình getTuitionFee()
+- Lưu trữ: v1 truyền tham chiếu &$students gắn cứng vào RAM; v2 tách qua interface StudentRepository, đổi RAM <-> JSON chỉ 1 dòng ở run.php
+- Xử lý lỗi: v1 dùng chung InvalidArgumentException/RuntimeException; v2 tách rõ từng lớp Exception nghiệp vụ
+- Đánh đổi: v1 gọn (5 file) hợp bài nhỏ; v2 nhiều file hơn (16 file) nhưng rõ tầng, dễ bảo trì và mở rộng

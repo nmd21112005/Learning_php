@@ -1,0 +1,61 @@
+Day 1 (16/12/2026)
+Khởi động lại PHP CLI qua bài FizzBuzz và BMI
+Ôn được khá kỹ phần nền tảng: khai báo biến/hằng, bật declare(strict_types=1) để PHP báo lỗi ngay khi truyền sai kiểu, phân biệt so sánh chặt (===) với so sánh lỏng (==), dùng if/else, match và đọc input từ bàn phím kết hợp filter_var để kiểm tra số hợp lệ
+Lúc đầu còn dính thói quen ép kiểu thẳng đầu vào (nhập chữ tự biến thành 0) và gộp luôn phần echo vào trong hàm tính. Rút kinh nghiệm ngay: dữ liệu nhập phải lọc trước khi dùng, hàm tính toán chỉ nên trả về giá trị thay vì tự in.
+
+Day 2 (17/12/2026)
+Làm 3 bài xử lý số và chuỗi (kiểm tra số nguyên tố, đếm nguyên âm, đảo ngược chuỗi)
+- Học được cách tối ưu vòng lặp kiểm tra ước (chỉ duyệt tới căn bậc hai và tách biến ra ngoài vòng lặp), chuẩn hóa chuỗi về chữ thường trước khi so sánh, và đặc biệt là dùng các hàm mb_* (như mb_strtolower, mb_str_split) để xử lý tiếng Việt có dấu không bị lỗi byte
+- Mất kha khá thời gian sửa mấy lỗi chủ quan: quên bật so sánh chặt khi tìm trong mảng, nhầm đầu vào chuỗi với mảng
+- Bài học: chịu khó viết nháp mấy case biên (số <= 1, chuỗi có dấu, chuỗi rỗng) trước khi gõ code thì đỡ phải quay lại sửa
+
+Day 3 (18/12/2026)
+Chuyển sang mảng kết hợp (associative array), mảng hai chiều và vòng lặp foreach để dựng bản quản lý sinh viên đầu tiên (thêm, tìm theo mã, xem danh sách kèm xếp loại học lực)
+Hiểu rõ hơn cách tổ chức dữ liệu theo cặp key => value thay vì chỉ số 0, 1, 2 khó nhớ. Các chức năng chạy đúng hết, nhưng mọi thứ đang dồn chung trong một vòng lặp menu nên bắt đầu thấy dài và lặp đoạn xếp loại, mai sẽ tách hàm
+
+Day 4 (19/12/2026)
+Tách bài ngày 3 thành các file hàm nhỏ theo từng vai trò (input, service, display, handlers), khai báo chặt kiểu tham số và kiểu trả về Tập sử dụng các hàm mảng bậc cao như array_map để định dạng danh sách hiển thị, usort kết hợp toán tử tàu vũ trụ (<=>) để sắp xếp theo điểm giảm dần (bằng điểm thì xếp theo mã), và viết hàm thống kê điểm trung bình, cao nhất, thấp nhất, đếm theo xếp loại
+Lúc đầu vướng chỗ sắp xếp làm thay đổi mảng gốc và sau khi lọc bị nhảy chỉ số nên in STT bị lệch (phải dùng array_values). Sửa xong nhìn code gọn hơn hẳn và bỏ được hoàn toàn đoạn xếp loại lặp từ hôm qua
+
+Day 5 (21/12/2026)
+Hoàn thiện bản v1 với phần đọc thông báo lỗi, xử lý ngoại lệ (InvalidArgumentException, RuntimeException) và gom việc bắt lỗi tập trung bằng try/catch ở vòng lặp chính
+Hôm nay làm khá trôi, không bị kẹt lỗi gì lớn. Cái học được đáng giá nhất là tách biệt trách nhiệm xử lý lỗi: hàm nghiệp vụ chỉ phát hiện sai và throw exception kèm thông báo rõ ràng, còn chuyện in lỗi và giữ chương trình tiếp tục chạy thì để vòng lặp menu ở index.php lo
+
+Day 6 (22/12/2026)
+Bắt đầu tuần 2 chuyển tư duy sang OOP. Sáng ngồi vẽ sơ đồ lớp ra giấy, chiều viết lớp Student đầu tiên cho v2 với thuộc tính private, hàm khởi tạo __construct(), các hàm getter và phương thức updateScore() để kiểm soát điểm 0–10
+Nghĩ lại bản v1 dùng mảng mới thấy rủi ro: bất kỳ chỗ nào trong code cũng có thể gán thẳng điểm số thành giá trị vô lý mà không bị chặn Khi đóng gói dữ liệu bằng private và gọi luôn updateScore() ngay trong __construct(), đối tượng tự đảm bảo trạng thái hợp lệ ngay từ lúc sinh ra mà không bị lặp logic kiểm tra ở hai nơi
+
+Day 7 (23/12/2026)
+Mở rộng bài toán với 2 loại sinh viên (Chính quy — 10 triệu, Chất lượng cao — 25 triệu) áp dụng lớp trừu tượng (abstract class), kế thừa (extends) và đa hình
+- Học được cách gom toàn bộ phần dùng chung (mã, tên, điểm, xếp loại) lên lớp cha Student, khai báo 2 phương thức trừu tượng getType() và getTuitionFee() để ép 2 lớp con RegularStudent và HighQualityStudent tự cài đặt phần riêng; đồng thời viết hàm factory để khởi tạo đúng lớp con theo lựa chọn
+- Vướng: lúc tách lớp có sót phần kết nối với hàm tìm theo mã nên bị gãy chỗ cập nhật điểm, phải rà lại một lượt.
+- Điểm thích nhất hôm nay: lúc tính tổng học phí hay hiển thị danh sách chỉ cần gọi chung $student->getTuitionFee(), không còn if/switch theo loại sinh viên nữa
+
+Day 8 (24/12/2026)
+Hôm nay học được nhiều về kiến trúc và tính trừu tượng:
+- Tạo interface StudentRepository định nghĩa 3 thao tác chuẩn (save, findById, findAll) và viết bản cài đặt đầu tiên bằng mảng (ArrayStudentRepository), chuẩn hóa key mã về chữ thường để tra cứu nhanh và tránh trùng mã hoa/thường
+- Viết lớp StudentManager nhận StudentRepository qua constructor (tiêm phụ thuộc) để xử lý toàn bộ nghiệp vụ thêm, tìm, cập nhật điểm, sắp xếp và thống kê
+- Tách nhóm Exception riêng kế thừa từ StudentException (DuplicateStudentIdException, InvalidScoreException, StudentNotFoundException) giúp phân biệt rõ từng lỗi nghiệp vụ.
+Thấy rõ nhất là StudentManager không còn dính cứng vào mảng nữa — chỉ làm việc qua interface nên sau này đổi cách lưu sẽ rất nhẹ
+
+Day 9 (25/12/2026)
+Làm việc với file I/O và JSON trong PHP để viết JsonStudentRepository triển khai đúng interface StudentRepository
+Học được cách dùng file_get_contents, file_put_contents (kèm cờ LOCK_EX), mkdir tạo thư mục tự động, json_encode và json_decode kết hợp bắt JsonException. Ngoài ra nắm được kỹ thuật chuyển đổi object sang mảng (toArray) vì thuộc tính private không tự encode ra JSON được, và khôi phục lại đúng lớp con từ trường type (fromArray bằng match).
+Đụng tới file mới thấy nhiều tình huống ngoài luồng phải lo hơn lưu RAM: file chưa tồn tại, file rỗng, JSON bị sửa hỏng. Xử lý xong hết, sang run.php đổi đúng 1 dòng là chuyển được từ lưu mảng sang lưu JSON mà không phải sửa gì trong StudentManager
+
+Day 10 (26/12/2026)
+- Dọn sạch code v2: tách hàm kiểm tra chọn loại SV dùng chung, gom kiểm tra danh sách rỗng về một chỗ, thay chuỗi/số viết cứng bằng hằng số lớp, rút gọn xếp loại bằng match (true), tách hàm dài trong JsonStudentRepository và thống nhất đặt tên biến xuyên suốt
+- Chạy kiểm tra đủ 9 kịch bản thực tế (thêm 2 loại SV, bắt lỗi trùng mã, điểm 11, tìm mã không tồn tại, cập nhật điểm, sắp xếp giảm dần, thống kê tổng học phí 35 triệu và tắt mở lại kiểm tra dữ liệu JSON còn nguyên).
+- Đồng bộ lại cách nhập mã thủ công và lưu mảng theo key chuẩn hóa ở v1 (vẫn giữ đúng phạm vi Day 3–5) để đặt 2 bản cạnh nhau dễ đối chiếu
+- Tổng kết 2 tuần: v1 viết nhanh và gọn khi bài nhỏ; v2 tốn công dựng khung ban đầu nhưng về sau bảo vệ dữ liệu tốt hơn hẳn, mở rộng loại đối tượng hay đổi nơi lưu đều không phải sửa code nghiệp vụ cũ
+
+Học hỏi thêm qua các ngày:
+- Tìm hiểu sâu thêm các nhóm hàm mảng hay gặp và dễ nhầm trong PHP:
+  + array_column() và trường hợp bị ghi đè dữ liệu khi cột làm key bị trùng (biết lúc nào phải đổi sang foreach để gom nhóm)
+  + Phân biệt 3 cách gộp mảng: array_merge() (đánh lại key số từ 0), array_replace() (giữ nguyên key số, sau đè trước) và toán tử $a + $b (giữ key số, trước thắng sau)
+  + Phân biệt array_slice() (cắt sao chép, giữ nguyên mảng gốc) với array_splice() (sửa thẳng mảng gốc và trả về đoạn bị cắt bỏ)
+  + Nhóm hàm sắp xếp (sort, rsort, asort, ksort, natsort, usort) và hiểu rõ cơ chế so sánh của toán tử tàu vũ trụ (<=>) khi đảo vế để đổi chiều tăng/giảm
+  + Phân rã mảng bằng list() và cú pháp ngắn [...] (bỏ qua phần tử, lấy theo key chữ, đổi chỗ 2 biến không cần biến tạm, phân rã trực tiếp trong foreach)
+- Làm quen thêm với namespace và use để tách phạm vi khi nhiều file trong cùng thư mục làm việc có tên lớp trùng nhau
+- Rèn được quy trình làm việc cá nhân rõ ràng hơn: viết nháp input/output và các trường hợp biên ra Note trước khi code, dùng php -l kiểm tra cú pháp nhanh và tự đọc log lỗi để khoanh vùng nguyên nhân
+

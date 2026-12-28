@@ -1,0 +1,42 @@
+Day 3: Quản lý sinh viên bằng mảng
+Mục tiêu: Làm menu cơ bản trên mảng kết hợp ['id', 'name', 'score']:
+- 1. Thêm SV (nhập mã SV, họ tên, điểm 0..10)
+- 2. Tìm theo mã
+- 3. Xem danh sách kèm xếp loại (Giỏi >= 8, Khá >= 6.5, Trung bình >= 5, Yếu < 5)
+- 0. Thoát
+
+Case cần kiểm tra:
+- Mã hoặc tên trống, trùng mã (không phân biệt hoa/thường)
+- Điểm là chữ hoặc ngoài 0..10
+- Tìm / xem khi mảng đang rỗng
+
+Ví dụ: thêm SV01 (An, 8.5), SV02 (Bình, 6.0) -> tìm SV01 ra "1. SV01 - An - 8.5 (Giỏi)".
+Hướng triển khai: dùng mảng $students lưu theo key mã đã chuẩn hóa chữ thường để tra cứu và chặn trùng mã nhanh.
+
+
+Day 4: Tách hàm, sắp xếp & thống kê
+Tách code ngày 3 ra các file riêng trong functions/ (input, student_service, display, handlers) và bổ sung:
+- Sắp xếp điểm giảm dần (bằng điểm thì xếp theo mã tăng dần) bằng usort + toán tử <=>
+- Thống kê: tổng SV, điểm TB, cao nhất, thấp nhất và số SV từng xếp loại
+- Dùng array_map để format từng dòng hiển thị danh sách
+
+Lưu ý:
+- Danh sách rỗng thì báo chưa có sinh viên (tránh chia cho 0 khi tính TB)
+- Sắp xếp phải dùng array_values() trên bản sao để không xáo trộn mảng gốc và đánh lại STT từ 1
+
+Ví dụ (An 8.5, Bình 6.0, Cường 9.2):
+Sắp xếp: 1. SV03 Cường (9.2) -> 2. SV01 An (8.5) -> 3. SV02 Bình (6)
+Thống kê: Tổng 3 | TB 7.9 | Max 9.2 | Min 6 | Giỏi: 2, Trung bình: 1
+
+
+Day 5: Cập nhật điểm & Exception / try-catch
+Hoàn thiện bản v1:
+- Thêm chức năng cập nhật điểm theo mã (nhập mã SV + điểm mới 0..10)
+- Chuyển toàn bộ kiểm tra lỗi sang ném Exception:
+  + InvalidArgumentException: mã/tên trống, điểm không phải số hoặc ngoài 0..10
+  + RuntimeException: danh sách rỗng, trùng mã, không tìm thấy mã
+- Gom bắt lỗi về 1 chỗ try/catch trong vòng lặp chính ở index.php để chương trình không bị dừng ngang khi nhập sai
+
+Test nhanh:
+- Cập nhật SV02 thành 7.2 -> "Đã cập nhật: SV02 - Bình - 7.2 (Khá)"
+- Tìm hoặc sửa SV99 -> in lỗi không tìm thấy rồi quay lại menu bình thường

@@ -1,0 +1,36 @@
+Bài 1: FizzBuzz
+Yêu cầu: Nhập số nguyên n (1..1000), in từ 1 đến n. Chia hết cho 3 thêm "Fizz", chia hết cho 5 thêm "Buzz", chia hết cả hai thì "FizzBuzz".
+
+Test thử:
+n = 5 ->
+1
+2
+3 - Fizz
+4
+5 - Buzz
+
+Case cần chặn:
+- 0, số âm (-1), > 1000 (1001)
+- Nhập chữ (abc, 123abc) hoặc số thập phân (12.3) -> bắt nhập lại
+
+Hướng làm:
+- Tách hàm fizzBuzz($n) chỉ trả về chuỗi, không echo trong hàm
+- Dùng filter_var(..., FILTER_VALIDATE_INT) + kiểm tra 1..1000 để lặp bắt nhập lại
+- Chạy for từ 1 đến n rồi in
+
+
+Bài 2: Tính BMI
+Đầu vào: cân nặng w (1..500 kg), chiều cao h (0.5..3 m).
+Đầu ra: BMI làm tròn 2 chữ số + phân loại (< 18.5 Thiếu cân, < 25 Bình thường, < 30 Thừa cân, >= 30 Béo phì).
+
+Ví dụ nhanh: w = 65, h = 1.70 -> BMI: 22.49 - Bình thường.
+
+Lưu ý đầu vào:
+- Nhập sai (chữ, <= 0, vượt ngưỡng, rỗng) thì chỉ bắt nhập lại đúng trường bị sai
+- Nhập lẻ quá 2 số sau dấu phẩy (vd 1.728) thì làm tròn thành 1.73
+
+Các bước:
+1. Viết 1 hàm nhapSo($label, $min, $max) dùng chung cho cả w và h (FILTER_VALIDATE_FLOAT)
+2. Hàm tinhBmi($w, $h) = round($w / ($h ** 2), 2)
+3. Hàm phanLoaiBmi($bmi) trả chuỗi xếp loại
+4. Gọi tuần tự ở phần main rồi in

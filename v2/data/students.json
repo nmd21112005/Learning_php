@@ -1,0 +1,32 @@
+[
+    {
+        "id": "SV01",
+        "name": "An",
+        "score": 8.5,
+        "type": "Chính quy"
+    },
+    {
+        "id": "SV02",
+        "name": "Bình",
+        "score": 7.2,
+        "type": "Chất lượng cao"
+    },
+    {
+        "id": "SV03",
+        "name": "Cường",
+        "score": 9.1,
+        "type": "Chính quy"
+    },
+    {
+        "id": "SV04",
+        "name": "Dũng",
+        "score": 6.8,
+        "type": "Chất lượng cao"
+    },
+    {
+        "id": "SV05",
+        "name": "Yến",
+        "score": 8.0,
+        "type": "Chính quy"
+    }
+]

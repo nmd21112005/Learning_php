@@ -1,0 +1,81 @@
+KẾ HOẠCH 2 TUẦN: PHP CĂN BẢN VÀ RÈN TƯ DUY
+
+
+5 NGUYÊN TẮC (áp dụng mỗi ngày)
+
+1. Viết ra giấy hoặc ghi chú trước khi code: đầu vào, đầu ra, ví dụ,trường hợp đặc biệt.
+2. Chia nhỏ việc: mỗi bước không quá 30 phút, làm xong là chạy thử được ngay.
+3. Đọc lỗi trước khi hỏi: đọc thông báo lỗi, đoán nguyên nhân, dùng var_dump để kiểm tra.
+4. Kẹt 30 phút mới hỏi. Khi hỏi nói đủ 3 ý: muốn làm gì, đã thử gì, lỗi là gì.
+5. Không dùng code mình không giải thích được, kể cả code từ AI.
+
+Cuối ngày: viết nhật ký 3-5 dòng (học gì, sai ở đâu, rút ra gì) rồi push code.
+
+
+TUẦN 1: NỀN TẢNG VÀ TỰ DEBUG
+
+Ngày 1: Cài PHP CLI, biến, kiểu dữ liệu, strict_types, toán tử, if / match.
+        Bài: FizzBuzz, tính BMI và xếp loại.
+Ngày 2: Vòng lặp, các hàm xử lý chuỗi.
+        Bài: kiểm tra số nguyên tố, đảo chuỗi, đếm nguyên âm.
+Ngày 3: Mảng, foreach.
+        Bài: danh sách sinh viên (thêm, tìm, xếp loại).
+Ngày 4: Hàm, khai báo kiểu, array_map / array_filter / usort.
+        Bài: viết lại bài ngày 3 thành các hàm nhỏ, sắp xếp theo điểm, thống kê.
+Ngày 5: Đọc lỗi, Exception, try / catch.
+      
+
+Đạt yêu cầu khi: bài quản lý sinh viên chia thành hàm chạy đúng (bản v1),
+và tự debug được khi lỗi 
+
+
+TUẦN 2: OOP - NÂNG BẢN V1 LÊN BẢN V2 DÙNG OOP
+
+Mục tiêu: nắm chắc 4 tính chất của OOP và áp dụng được.
+Giữ nguyên thư mục v1, làm v2 ở thư mục mới để cuối tuần so sánh.
+
+Đề bài v2:
+- Sinh viên gồm: mã, họ tên, điểm (0-10), loại sinh viên.
+- Có 2 loại sinh viên, học phí mỗi kỳ:
+    Chính quy         10.000.000 đồng
+    Chất lượng cao    25.000.000 đồng
+- Xếp loại: Giỏi từ 8 trở lên, Khá từ 6.5, Trung bình từ 5, Yếu dưới 5.
+- Chức năng: thêm, tìm theo mã, cập nhật điểm, danh sách sắp xếp theo điểm,
+  thống kê.
+- Không được trùng mã. Điểm phải từ 0 đến 10.
+- Mọi lỗi phải được bắt và in ra, chương trình không dừng giữa chừng.
+
+Yêu cầu OOP:
+- Đóng gói: mọi thuộc tính để private. Điểm chỉ đổi được qua updateScore(),
+  và hàm này kiểm tra điểm có hợp lệ không.
+- Kế thừa: 2 loại sinh viên kế thừa lớp trừu tượng Student. Phần dùng chung
+  chỉ viết một lần trong Student.
+- Đa hình: mỗi loại sinh viên tự trả về học phí của mình. Không dùng
+  if/switch theo loại sinh viên để tính học phí.
+- Trừu tượng: tạo interface StudentRepository với 2 cách lưu: lưu bằng mảng
+  và lưu ra file JSON. Lớp StudentManager chỉ biết đến interface.
+
+Ngày 6: Class, object, private/public, đóng gói.
+        Buổi sáng vẽ sơ đồ lớp ra giấy
+        Buổi chiều viết lớp Student.
+Ngày 7: Kế thừa, abstract class, đa hình.
+        Viết 2 loại sinh viên, mỗi loại tự tính học phí.
+Ngày 8: Interface, trừu tượng, exception riêng.
+        Viết StudentRepository, bản lưu bằng mảng, StudentManager.
+Ngày 9: Đọc và ghi file JSON.
+        Viết bản lưu ra JSON. Đổi cách lưu chỉ bằng 1 dòng trong run.php.
+Ngày 10: Dọn code cho sạch (đặt tên, bỏ code lặp, hàm ngắn), so sánh v1
+         với v2
+
+Kịch bản kiểm tra (chạy php run.php):
+1. Thêm An (chính quy, điểm 8.5)          -> Thành công
+2. Thêm Bình (chất lượng cao, điểm 6.0)   -> Thành công
+3. Thêm sinh viên trùng mã với An         -> Lỗi: trùng mã
+4. Thêm sinh viên có điểm 11              -> Lỗi: điểm không hợp lệ
+5. Tìm mã không tồn tại                   -> Lỗi: không tìm thấy
+6. Cập nhật điểm Bình thành 7.2           -> Xếp loại Khá
+7. In danh sách theo điểm giảm dần        -> Có xếp loại và học phí
+8. Thống kê                               -> Điểm trung bình, số sinh viên
+                                             theo xếp loại, tổng học phí
+                                             35.000.000
+9. Đổi sang lưu JSON rồi chạy lại         -> Dữ liệu vẫn còn

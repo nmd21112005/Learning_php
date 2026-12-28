@@ -1,0 +1,15 @@
+Bài 1: Kiểm tra số nguyên tố (IsPrime)
+- Vào: 1 số nguyên n | Ra: kết luận n có phải số nguyên tố không (vd: 17 -> nguyên tố).
+- Chú ý case biên: n <= 1 (số âm, 0, 1) đều false; n = 2 là số nguyên tố nhỏ nhất; nhập chữ/số thực/rỗng thì hỏi lại.
+- Cách làm: hàm isPrime($n) chỉ duyệt ước từ 2 đến khi $i * $i <= $n cho đỡ phải gọi sqrt() nhiều lần.
+
+Bài 2: Đếm nguyên âm (CountVowel)
+- Vào: chuỗi bất kỳ | Ra: tổng số ký tự thuộc {a, e, i, o, u}, không phân biệt hoa thường.
+- Ví dụ: "Hello PHP World" -> 3.
+- Case đặc biệt: chuỗi rỗng trả 0; chuỗi lẫn hoa thường ("AEIOU hello") phải đếm đủ.
+- Cách làm: đưa chuỗi về chữ thường trước rồi duyệt từng ký tự kiểm tra trong mảng nguyên âm (so sánh chặt).
+
+Bài 3: Đảo ngược chuỗi (StringReverse)
+- Vào: chuỗi bất kỳ (kể cả tiếng Việt có dấu) | Ra: chuỗi đảo ngược.
+- Ví dụ: "Hello PHP" -> "PHP olleH", "xin chào" -> "oàhc nix", "" -> "".
+- Chú ý: không dùng strrev() vì sẽ vỡ chữ tiếng Việt UTF-8 -> tách bằng mb_str_split() rồi nối ngược từ cuối về đầu.
